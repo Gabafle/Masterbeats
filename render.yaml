@@ -1,0 +1,16 @@
+# Deploiement Render — https://render.com
+# Render detecte ce fichier et construit l'app a partir du Dockerfile.
+# Auto-deploy a chaque push sur la branche main (comme Vercel).
+services:
+  - type: web
+    name: masterbeats
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /_stcore/health
+    envVars:
+      # Render injecte automatiquement $PORT ; le Dockerfile l'utilise deja.
+      - key: PYTHON_VERSION
+        value: "3.12"
