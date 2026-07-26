@@ -1,5 +1,7 @@
 import yt_dlp
 
+from backend.yt_common import base_opts
+
 
 class PlaylistExtractor:
 
@@ -9,8 +11,8 @@ class PlaylistExtractor:
     @staticmethod
     def extract_element(playlist_url):
         ydl_opts = {
+            **base_opts(),
             "extract_flat": "in_playlist",
-            "quiet": True,
         }
 
         items = []
@@ -34,7 +36,7 @@ class PlaylistExtractor:
     def extract_single(track_url):
         """Retourne (titre, [item]) pour une seule musique/video."""
         ydl_opts = {
-            "quiet": True,
+            **base_opts(),
             "skip_download": True,
         }
 

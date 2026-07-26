@@ -6,6 +6,8 @@ import zipfile
 import yt_dlp
 from yt_dlp.utils import sanitize_filename
 
+from backend.yt_common import base_opts
+
 SUPPORTED_FORMATS = ("mp3", "mp4")
 
 
@@ -13,10 +15,10 @@ class PlaylistDownloader:
 
 
     @staticmethod
-    def _build_opts(file_format, base_opts):
+    def _build_opts(file_format, common_opts):
         if file_format == "mp3":
             return {
-                **base_opts,
+                **common_opts,
                 "format": "bestaudio/best",
                 "postprocessors": [{
                     "key": "FFmpegExtractAudio",
@@ -25,7 +27,7 @@ class PlaylistDownloader:
                 }],
             }
         return {
-            **base_opts,
+            **common_opts,
             "format": "bestvideo+bestaudio/best",
             "merge_output_format": "mp4",
         }
@@ -41,13 +43,13 @@ class PlaylistDownloader:
 
         os.makedirs(output_dir, exist_ok=True)
 
-        base_opts = {
+        dl_opts = {
+            **base_opts(),
             "outtmpl": os.path.join(output_dir, "%(title)s.%(ext)s"),
-            "quiet": True,
             "ignoreerrors": True,
         }
 
-        opts = PlaylistDownloader._build_opts(file_format, base_opts)
+        opts = PlaylistDownloader._build_opts(file_format, dl_opts)
 
         # 1) telechargement de chaque morceau dans le format demande
         filepaths = []
